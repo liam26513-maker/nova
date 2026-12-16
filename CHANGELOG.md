@@ -4,7 +4,7 @@ Ogni voce racconta in parole semplici cosa è cambiato.
 
 ## Non rilasciato
 
-- **Menu, tendina e ricerca più leggeri** («si migliora anche il menu e il resto»): anche lì la Home sotto viene disegnata una volta sola.
+- **Menu e tendina più leggeri** («si migliora anche il menu e il resto»): anche lì la Home sotto viene disegnata una volta sola. La ricerca resta com'era: con questo metodo scattava di più.
 
 - **Home ferma sotto le cartelle** («Sì, prova»): mentre una cartella è aperta la Home viene disegnata una volta sola, per alleggerire la scheda grafica.
 

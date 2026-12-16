@@ -171,9 +171,9 @@ fun HomeScreen(
             // Con la ricerca aperta le icone della Home si dissolvono: la tastiera alza la barra in basso, che altrimenti si vedeva
             // attraverso il riquadro dei suggerimenti. Come sull'iPad, resta solo lo sfondo.
             val homeAlpha by animateFloatAsState(if (searching) 0f else 1f, label = "home-search")
-            // Sotto menu, ricerca e tendina la Home è un'immagine già pronta; a riposo sfuma senza immagini intermedie.
+            // Sotto menu e tendina la Home è un'immagine già pronta; a riposo sfuma senza immagini intermedie.
             val sheetShown by remember(sheet) { derivedStateOf { sheet.progress > 0f } }
-            val frozen = rememberFrozen(menuFor != null || searching) || sheetShown
+            val frozen = rememberFrozen(menuFor != null) || sheetShown
             Box(
                 Modifier
                     .fillMaxSize()
