@@ -4,6 +4,8 @@ Ogni voce racconta in parole semplici cosa è cambiato.
 
 ## Non rilasciato
 
+- **Home ferma sotto le cartelle** («Sì, prova»): mentre una cartella è aperta la Home viene disegnata una volta sola, per alleggerire la scheda grafica.
+
 - **Cartelle e menu delle app più fluidi** («rendilo tutto estremamente più fluido, veloce e performante»): la dissolvenza di apertura e chiusura ora costa molto meno alla scheda grafica.
 
 - **Riparato: in modifica non si sfogliavano le pagine col dito** («Sì, sistemalo»): con la pagina piena di icone ogni scorrimento afferrava un'icona. Ora uno scorrimento rapido di lato gira la pagina anche partendo da un'icona; per spostarla basta tenere fermo il dito un attimo e poi trascinare.
