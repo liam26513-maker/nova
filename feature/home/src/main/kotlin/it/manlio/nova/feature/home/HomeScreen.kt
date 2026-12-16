@@ -36,6 +36,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -170,14 +171,15 @@ fun HomeScreen(
             // Con la ricerca aperta le icone della Home si dissolvono: la tastiera alza la barra in basso, che altrimenti si vedeva
             // attraverso il riquadro dei suggerimenti. Come sull'iPad, resta solo lo sfondo.
             val homeAlpha by animateFloatAsState(if (searching) 0f else 1f, label = "home-search")
-            // Sfuma disegnando ogni elemento più trasparente, senza un'immagine intermedia grande quanto lo schermo: sulla GPU del
-            // U6 quel passaggio in più costava parecchio a ogni fotogramma dell'apertura e chiusura della ricerca.
+            // Sotto menu, ricerca e tendina la Home è un'immagine già pronta; a riposo sfuma senza immagini intermedie.
+            val sheetShown by remember(sheet) { derivedStateOf { sheet.progress > 0f } }
+            val frozen = rememberFrozen(menuFor != null || searching) || sheetShown
             Box(
                 Modifier
                     .fillMaxSize()
                     .graphicsLayer {
                         alpha = homeAlpha
-                        compositingStrategy = CompositingStrategy.ModulateAlpha
+                        compositingStrategy = if (frozen) CompositingStrategy.Offscreen else CompositingStrategy.ModulateAlpha
                     }
                     // Con la ricerca aperta la Home è del tutto trasparente: non la si manda proprio alla GPU, che sul U6 è il limite.
                     .drawWithContent { if (homeAlpha > 0f) drawContent() },

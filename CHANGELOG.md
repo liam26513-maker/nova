@@ -4,6 +4,8 @@ Ogni voce racconta in parole semplici cosa è cambiato.
 
 ## Non rilasciato
 
+- **Menu, tendina e ricerca più leggeri** («si migliora anche il menu e il resto»): anche lì la Home sotto viene disegnata una volta sola.
+
 - **Home ferma sotto le cartelle** («Sì, prova»): mentre una cartella è aperta la Home viene disegnata una volta sola, per alleggerire la scheda grafica.
 
 - **Cartelle e menu delle app più fluidi** («rendilo tutto estremamente più fluido, veloce e performante»): la dissolvenza di apertura e chiusura ora costa molto meno alla scheda grafica.
