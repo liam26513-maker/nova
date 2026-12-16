@@ -47,6 +47,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onGloballyPositioned
@@ -62,6 +63,7 @@ import androidx.compose.ui.viewinterop.AndroidView
 import androidx.compose.ui.zIndex
 import it.manlio.nova.core.design.NovaHaptic
 import it.manlio.nova.core.design.perform
+import kotlinx.coroutines.delay
 import java.util.UUID
 
 /**
@@ -93,8 +95,19 @@ internal fun IpadHome(
         openFolder = null
         picking = false
     }
+    // Sotto una cartella aperta la Home resta un'immagine già pronta: la GPU del U6 non la ridisegna a ogni fotogramma.
+    var frozen by remember { mutableStateOf(false) }
+    LaunchedEffect(folder != null) {
+        if (folder == null) delay(FREEZE_LINGER_MS) // dura quanto l'animazione di chiusura
+        frozen = folder != null
+    }
     Box(modifier.fillMaxSize()) {
-        BoxWithConstraints(Modifier.fillMaxSize().safeDrawingPadding()) {
+        BoxWithConstraints(
+            Modifier
+                .fillMaxSize()
+                .graphicsLayer { compositingStrategy = if (frozen) CompositingStrategy.Offscreen else CompositingStrategy.Auto }
+                .safeDrawingPadding(),
+        ) {
             val margin = if (maxWidth > maxHeight) WIDE_MARGIN else NARROW_MARGIN
             Column(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally) {
                 Header(editing, prefs, nowMillis, actions, margin, onAdd = { picking = true }, onDone = { ipad.onEditing(false) })
@@ -162,6 +175,8 @@ private fun appWidgetChoices(
         }
     }
 }
+
+private const val FREEZE_LINGER_MS = 300L
 
 private fun newId() = UUID.randomUUID().toString().take(ID_LENGTH)
 
