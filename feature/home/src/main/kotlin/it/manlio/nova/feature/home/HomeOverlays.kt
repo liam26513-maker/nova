@@ -3,9 +3,12 @@ package it.manlio.nova.feature.home
 import android.app.Activity
 import android.view.WindowManager
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.AnimatedVisibilityScope
+import androidx.compose.animation.EnterExitState
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
+import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.spring
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
 import androidx.compose.animation.scaleOut
 import androidx.compose.foundation.background
@@ -37,7 +40,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
@@ -53,6 +58,25 @@ import it.manlio.nova.core.design.NovaHaptic
 import it.manlio.nova.core.design.SquircleShape
 import it.manlio.nova.core.design.perform
 
+/**
+ * Dissolvenza senza immagine intermedia grande quanto lo schermo: `fadeIn` ne crea una a ogni fotogramma, e sulla GPU del U6
+ * le schede scattavano. Stessa soluzione già usata per la ricerca.
+ */
+@Composable
+internal fun Modifier.cheapFade(
+    scope: AnimatedVisibilityScope,
+    stiffness: Float,
+): Modifier {
+    val alpha =
+        scope.transition.animateFloat({ spring(stiffness = stiffness) }, label = "fade") {
+            if (it == EnterExitState.Visible) 1f else 0f
+        }
+    return graphicsLayer {
+        this.alpha = alpha.value
+        compositingStrategy = CompositingStrategy.ModulateAlpha
+    }
+}
+
 /** Sfondo scurito a tutto schermo con una scheda di vetro al centro; toccare fuori chiude. */
 @Composable
 internal fun GlassDialog(
@@ -65,10 +89,11 @@ internal fun GlassDialog(
     val look = LocalHomeLook.current
     val flat = Nova.tokens.graphicsLevel == GraphicsLevel.PERFORMANCE
     KeepHomeStillForKeyboard(visible)
-    AnimatedVisibility(visible, enter = fadeIn(spring(stiffness = FADE)), exit = fadeOut(spring(stiffness = FADE))) {
+    AnimatedVisibility(visible, enter = EnterTransition.None, exit = ExitTransition.None) {
         Box(
             Modifier
                 .fillMaxSize()
+                .cheapFade(this@AnimatedVisibility, FADE)
                 .background(Color.Black.copy(alpha = DIM))
                 // La scheda si centra nello spazio sopra la tastiera.
                 .imePadding()

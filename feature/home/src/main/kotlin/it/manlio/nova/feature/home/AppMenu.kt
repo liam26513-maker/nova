@@ -2,9 +2,9 @@ package it.manlio.nova.feature.home
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.core.spring
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
 import androidx.compose.animation.scaleOut
 import androidx.compose.foundation.background
@@ -59,12 +59,13 @@ internal fun AppMenu(
     BackHandler(enabled = app != null, onBack = onDismiss)
     AnimatedVisibility(
         app != null,
-        enter = fadeIn(spring(stiffness = FADE_STIFFNESS)),
-        exit = fadeOut(spring(stiffness = FADE_STIFFNESS)),
+        enter = EnterTransition.None,
+        exit = ExitTransition.None,
     ) {
         Box(
             Modifier
                 .fillMaxSize()
+                .cheapFade(this@AnimatedVisibility, FADE_STIFFNESS)
                 .background(Color.Black.copy(alpha = DIM_ALPHA))
                 .clickable(remember { MutableInteractionSource() }, indication = null, onClick = onDismiss),
             contentAlignment = Alignment.Center,
