@@ -95,12 +95,7 @@ internal fun IpadHome(
         openFolder = null
         picking = false
     }
-    // Sotto una cartella aperta la Home resta un'immagine già pronta: la GPU del U6 non la ridisegna a ogni fotogramma.
-    var frozen by remember { mutableStateOf(false) }
-    LaunchedEffect(folder != null) {
-        if (folder == null) delay(FREEZE_LINGER_MS) // dura quanto l'animazione di chiusura
-        frozen = folder != null
-    }
+    val frozen = rememberFrozen(folder != null || picking)
     Box(modifier.fillMaxSize()) {
         BoxWithConstraints(
             Modifier
@@ -175,8 +170,6 @@ private fun appWidgetChoices(
         }
     }
 }
-
-private const val FREEZE_LINGER_MS = 300L
 
 private fun newId() = UUID.randomUUID().toString().take(ID_LENGTH)
 
